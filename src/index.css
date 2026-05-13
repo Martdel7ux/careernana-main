@@ -1,0 +1,280 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Remote Workher Hub palette */
+    --background: 0 0% 100%;           /* white */
+    --foreground: 0 0% 10%;            /* #1A1A1A */
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 10%;
+
+    --primary: 339 70% 58%;            /* #E0487A pink */
+    --primary-foreground: 0 0% 100%;
+    --primary-light: 339 70% 68%;
+    --primary-dark: 339 60% 48%;       /* #c73868 */
+    --primary-tint: 339 80% 96%;       /* #fdf1f5 */
+    --primary-border: 339 75% 88%;     /* #f7cdd9 */
+
+    --secondary: 264 44% 44%;          /* #6B3FA0 purple */
+    --secondary-foreground: 0 0% 100%;
+    --secondary-tint: 264 60% 96%;     /* #f3eeff light purple */
+
+    --muted: 30 18% 95%;               /* #F8F4F2 */
+    --muted-foreground: 0 0% 44%;      /* #717171 */
+
+    --accent: 339 80% 96%;             /* pink tint */
+    --accent-foreground: 339 70% 58%;
+
+    --destructive: 0 70% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 160 60% 40%;
+    --success-foreground: 152 80% 96%;
+
+    --amber: 32 90% 55%;
+    --amber-foreground: 40 100% 97%;
+
+    --violet: 264 44% 44%;             /* purple = brand secondary */
+    --violet-foreground: 0 0% 100%;
+
+    --border: 24 16% 91%;              /* #ebe6e2 */
+    --input: 24 16% 91%;
+    --ring: 339 70% 58%;
+
+    --radius: 0.75rem;
+
+    /* Sidebar = light, matches Hub */
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 0 0% 44%;
+    --sidebar-primary: 339 70% 58%;
+    --sidebar-primary-foreground: 0 0% 10%;
+    --sidebar-accent: 339 80% 96%;
+    --sidebar-accent-foreground: 339 70% 58%;
+    --sidebar-border: 24 16% 91%;
+    --sidebar-ring: 339 70% 58%;
+    --sidebar-muted: 24 8% 75%;        /* #c0b8b2 */
+
+    --gradient-primary: linear-gradient(135deg, hsl(339, 60%, 48%) 0%, hsl(339, 70%, 58%) 100%);
+    --gradient-violet: linear-gradient(135deg, hsl(264, 44%, 44%) 0%, hsl(339, 70%, 58%) 100%);
+    --gradient-green: linear-gradient(135deg, hsl(160, 60%, 35%) 0%, hsl(160, 60%, 45%) 100%);
+
+    --shadow-card: 0 2px 16px rgba(0,0,0,0.06);
+    --shadow-button: 0 4px 14px rgba(224,72,122,0.35);
+    --shadow-strong: 0 4px 20px rgba(0,0,0,0.08);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'DM Sans', system-ui, sans-serif;
+    font-size: 15px;
+    line-height: 1.55;
+  }
+
+  h1, h2, h3, h4, .font-serif {
+    font-family: 'EB Garamond', Georgia, serif;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+
+  h1 em, h2 em, h3 em, h4 em, .font-serif em {
+    font-style: italic;
+    color: hsl(var(--primary));
+  }
+}
+
+@layer utilities {
+  .gradient-primary {
+    background: linear-gradient(135deg, #c73868 0%, #E0487A 100%);
+  }
+
+  .gradient-violet {
+    background: linear-gradient(135deg, #6B3FA0 0%, #E0487A 100%);
+  }
+
+  .gradient-green {
+    background: linear-gradient(135deg, #059669 0%, #06C17B 100%);
+  }
+
+  .card-surface {
+    @apply bg-card rounded-[20px] border p-6;
+    box-shadow: 0 2px 16px rgba(15,23,36,0.07);
+  }
+
+  .shadow-card {
+    box-shadow: 0 2px 16px rgba(15,23,36,0.07);
+  }
+
+  .shadow-button {
+    box-shadow: 0 8px 32px rgba(19,82,204,0.15);
+  }
+
+  .shadow-strong {
+    box-shadow: 0 16px 48px rgba(15,23,36,0.12);
+  }
+
+  .label-caps {
+    @apply text-[11px] font-extrabold uppercase tracking-[1.5px] text-muted-foreground;
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  }
+
+  .eyebrow {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    @apply text-[10px] md:text-[11px] uppercase text-muted-foreground font-medium;
+    letter-spacing: 0.2em;
+  }
+
+  .font-serif {
+    font-family: 'EB Garamond', Georgia, serif;
+  }
+
+  .font-mono {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  }
+
+  .headline {
+    font-family: 'EB Garamond', Georgia, serif;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+
+  .headline em {
+    font-style: italic;
+    color: hsl(var(--primary));
+  }
+
+  .pill {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-[11px] font-bold;
+  }
+
+  /* Hub-style warm cream card — matches the home page job/tool cards.
+     Use this for cards across talent pages so the look stays consistent. */
+  .hub-card {
+    @apply rounded-xl border-[1.5px] transition-all;
+    background-color: #F8F4F2;
+    border-color: #ebe6e2;
+  }
+  .hub-card-hover {
+    @apply hover:-translate-y-0.5;
+  }
+  .hub-card-hover:hover {
+    background-color: #fdf1f5;
+    border-color: #E0487A;
+  }
+
+  .pill-blue {
+    @apply pill bg-primary-tint text-primary;
+  }
+
+  .pill-green {
+    @apply pill bg-success-tint text-success;
+  }
+
+  .pill-amber {
+    @apply pill bg-amber-tint text-amber;
+  }
+
+  .pill-violet {
+    @apply pill bg-violet-tint text-violet;
+  }
+
+  .nav-active {
+    @apply bg-sidebar-accent text-sidebar-primary-foreground font-medium;
+  }
+}
+
+/* Print: only render the resume preview, full-bleed, exact on-screen layout */
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm 12mm;
+  }
+  html, body {
+    background: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+  body * {
+    visibility: hidden !important;
+    box-shadow: none !important;
+  }
+  #resume-print-root,
+  #resume-print-root * {
+    visibility: visible !important;
+  }
+  /* Unwrap any scroll containers between body and the resume root */
+  .print-area,
+  .print-area * {
+    max-height: none !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+  #resume-print-root {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    overflow: visible !important;
+  }
+  /* The inner resume container has maxWidth:700 + padding inline — let it center naturally */
+  #resume-print-root > * {
+    margin: 0 auto !important;
+    max-width: 100% !important;
+    box-shadow: none !important;
+  }
+
+  /* Page-break behavior: keep blocks together but allow long sections to flow */
+  #resume-print-root h1,
+  #resume-print-root h2,
+  #resume-print-root h3 {
+    break-after: avoid-page;
+    page-break-after: avoid;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  /* Each experience/education/cert item — keep its header + bullets together if it fits */
+  #resume-print-root li,
+  #resume-print-root .space-y-5 > *,
+  #resume-print-root .space-y-2 > * {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  /* But DO allow top-level sections to split — otherwise long Experience sections clip */
+  #resume-print-root section {
+    break-inside: auto;
+    page-break-inside: auto;
+  }
+  /* Prevent orphan/widow lines */
+  #resume-print-root p,
+  #resume-print-root li {
+    orphans: 3;
+    widows: 3;
+  }
+  /* Remove any sticky/fixed positioning that breaks print pagination */
+  #resume-print-root * {
+    position: static !important;
+  }
+}
+
